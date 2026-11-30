@@ -4,12 +4,18 @@ This optional module is used to assign folder roles
 
 ## Usage
 
+Set `folders` to a list of folder identifiers. Each identifier can be a numeric
+ID, such as `123456789012`, or a resource name, such as `folders/123456789012`.
+For a single Terraform-managed folder, use its `name` output, for example
+`folders = [google_folder.example.name]`. The `display_name` field is a
+human-readable label.
+
 ```hcl
 module "folder-iam" {
   source  = "terraform-google-modules/iam/google//modules/folders_iam"
   version = "~> 8.3"
 
-  folders = ["my-folder-name"]
+  folders = ["123456789012"]
 
   mode = "additive"
 
